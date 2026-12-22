@@ -1,0 +1,6 @@
+{
+  "name": "Demo Page",
+  "description": "A clean payment gateway demo page with customer name, BDT amount input, and interactive simulated checkout flow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

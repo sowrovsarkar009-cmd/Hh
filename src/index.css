@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f3f6fa;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-enter {
+  animation: fadeInFast 140ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pre-checkout dark slate dual-arc orbital spinner */
+@keyframes orbitSpinA {
+  0% {
+    transform: rotateX(55deg) rotateY(22deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(55deg) rotateY(22deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinB {
+  0% {
+    transform: rotateX(-52deg) rotateY(32deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(-52deg) rotateY(32deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orbitSpinC {
+  0% {
+    transform: rotateX(30deg) rotateY(-60deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(30deg) rotateY(-60deg) rotateZ(360deg);
+  }
+}
+
+.loader-stage {
+  perspective: 320px;
+  transform-style: preserve-3d;
+}
+
+.loader-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  will-change: transform;
+}
+
+.loader-arc-1 {
+  border-top-color: rgba(255, 255, 255, 0.96);
+  border-right-color: rgba(255, 255, 255, 0.45);
+  animation: orbitSpinA 1.05s linear infinite;
+}
+
+.loader-arc-2 {
+  border-bottom-color: rgba(255, 255, 255, 0.94);
+  border-left-color: rgba(255, 255, 255, 0.38);
+  animation: orbitSpinB 1.15s linear infinite;
+}
+
+.loader-arc-3 {
+  border-top-color: rgba(255, 255, 255, 0.65);
+  animation: orbitSpinC 1.35s linear infinite;
+}
+
+/* Active payment tile continuous zoom/pulse matching video */
+@keyframes activeTileZoom {
+  0%,
+  100% {
+    transform: scale(0.93) translateY(1.5px);
+  }
+  50% {
+    transform: scale(1.07) translateY(-1.5px);
+  }
+}
+
+.tile-pulse-zoom {
+  animation: activeTileZoom 1.4s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Caution warning text continuous up-down & zoom in/out matching video */
+@keyframes cautionZoomBob {
+  0%,
+  100% {
+    transform: scale(0.94) translateY(3px);
+  }
+  50% {
+    transform: scale(1.05) translateY(-3px);
+  }
+}
+
+.warning-pulse-zoom {
+  animation: cautionZoomBob 1.75s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Active method heading subtle matching zoom pulse */
+@keyframes headingZoomPulse {
+  0%,
+  100% {
+    transform: scale(0.96) translateY(1px);
+  }
+  50% {
+    transform: scale(1.05) translateY(-1px);
+  }
+}
+
+.heading-pulse-zoom {
+  animation: headingZoomPulse 1.75s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}
